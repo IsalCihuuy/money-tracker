@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Keuangan Pribadi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>💰 Money Tracker</h1>
+        <p>Kelola Keuangan Pribadi Anda</p>
+    </header>
+
+    <main>
+        <section class="balance-section">
+            <div class="balance-card">
+                <h2>Saldo Saat Ini</h2>
+                <p class="balance-amount" id="totalBalance">Rp 0</p>
+            </div>
+            <div class="summary-cards">
+                <div class="summary-card income">
+                    <h3>Pemasukan</h3>
+                    <p id="totalIncome">Rp 0</p>
+                </div>
+                <div class="summary-card expense">
+                    <h3>Pengeluaran</h3>
+                    <p id="totalExpense">Rp 0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 id="formTitle">Tambah Transaksi</h2>
+            <form id="transactionForm">
+                <input type="hidden" id="editId" value="">
+                
+                <div class="form-group">
+                    <label for="description">Deskripsi:</label>
+                    <input type="text" id="description" placeholder="Contoh: Beli makan siang" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Jumlah (Rp):</label>
+                    <input type="number" id="amount" placeholder="50000" required min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Kategori:</label>
+                    <select id="category" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="makanan">🍔 Makanan & Minuman</option>
+                        <option value="transport">🚗 Transportasi</option>
+                        <option value="hiburan">🎮 Hiburan</option>
+                        <option value="belanja">🛒 Belanja</option>
+                        <option value="pendidikan">📚 Pendidikan</option>
+                        <option value="kesehatan">💊 Kesehatan</option>
+                        <option value="lainnya">📦 Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipe Transaksi:</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="type" value="income" required>
+                            Pemasukan
+                        </label>
+                        <label>
+                            <input type="radio" name="type" value="expense" checked>
+                            Pengeluaran
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary" id="submitBtn">Tambah Transaksi</button>
+                    <button type="button" class="btn-cancel" id="cancelBtn" style="display: none;">Batal Edit</button>
+                </div>
+            </form>
+            <div id="feedback" class="feedback"></div>
+        </section>
+
+        <section class="transaction-section">
+            <div class="transaction-header">
+                <h2>Riwayat Transaksi</h2>
+                <div class="filter-group">
+                    <label for="filterCategory">Filter:</label>
+                    <select id="filterCategory">
+                        <option value="all">Semua Kategori</option>
+                        <option value="makanan">🍔 Makanan & Minuman</option>
+                        <option value="transport">🚗 Transportasi</option>
+                        <option value="hiburan">🎮 Hiburan</option>
+                        <option value="belanja">🛒 Belanja</option>
+                        <option value="pendidikan">📚 Pendidikan</option>
+                        <option value="kesehatan">💊 Kesehatan</option>
+                        <option value="lainnya">📦 Lainnya</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="transactionTable">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Deskripsi</th>
+                            <th>Kategori</th>
+                            <th>Tipe</th>
+                            <th>Jumlah</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionBody">
+                        <!-- Data transaksi akan ditampilkan di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Money Tracker | UTS Pemrograman Front-End</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
